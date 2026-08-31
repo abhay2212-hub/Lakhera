@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import BrandMarquee from './components/BrandMarquee';
 import AboutPreview from './components/AboutPreview';
 import ServicesSection from './components/ServicesSection';
 import IndustrialCapability from './components/IndustrialCapability';
@@ -15,6 +14,8 @@ import QuoteModal from './components/QuoteModal';
 import ServiceDetailModal from './components/ServiceDetailModal';
 import { COMPANY_INFO } from './data/content';
 import { MessageSquare, Phone, Calculator } from 'lucide-react';
+
+import ScrollExpand from './components/ScrollExpand';
 
 export default function App() {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
@@ -36,7 +37,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-cream-50 text-dark-brown font-sans selection:bg-deep-red selection:text-cream-50 relative">
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-white selection:text-black relative">
       
       {/* 1. Sticky Navigation Bar with Marquee & Mega Menu */}
       <Navbar 
@@ -45,25 +46,78 @@ export default function App() {
 
       {/* Main Page Flow */}
       <main>
-        {/* 2. Autozon-Style Full-Screen Cinematic Hero */}
+        {/* 2. Full-Screen Cinematic Hero */}
         <Hero 
           onOpenQuote={() => handleOpenQuote('General Enquiry')}
           onNavigateToEstimator={handleNavigateToEstimator}
         />
 
-        {/* 3. Certified Steel & Automation Partner Ribbon */}
-        <BrandMarquee />
-
-        {/* 4. About Atelier & Bhopal Heritage */}
+        {/* 3. About Atelier & Bhopal Heritage */}
         <AboutPreview 
           onOpenQuote={() => handleOpenQuote('Site Visit Request')}
         />
 
-        {/* 5. 6 Product Disciplines & Technical Cards */}
+        {/* Cinematic ScrollExpand Transition: Heritage -> Services */}
+        <ScrollExpand
+          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=85"
+          alt="Architectural Laser Fabrication"
+          title="Architectural Precision"
+          scrollHint="Scroll to Reveal Disciplines"
+          useWindowScroll
+          scrollDistance={0.8}
+          startWidth={48}
+          startHeight={55}
+          startRadius={28}
+          endRadius={0}
+          mediaZoom={1.3}
+          overlayScrim={0.6}
+        >
+          <div className="max-w-2xl text-center space-y-4">
+            <span className="text-xs uppercase tracking-[0.3em] text-zinc-300 font-bold">
+              Engineering Disciplines
+            </span>
+            <h3 className="font-serif text-3xl sm:text-5xl font-extrabold text-white">
+              Bespoke Fabrication & Smart Automation
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light">
+              Tata Prime Galvanized Steel • German CNC Fiber Lasers • Maxwell Automation Drives
+            </p>
+          </div>
+        </ScrollExpand>
+
+        {/* 5. 6 Product Disciplines & 3D Coverflow Cards */}
         <ServicesSection 
           onSelectService={(service) => setSelectedServiceDetail(service)}
           onOpenQuote={(serviceTitle) => handleOpenQuote(serviceTitle || 'Rolling Shutters')}
         />
+
+        {/* Cinematic ScrollExpand Transition: Services -> Workshop Capabilities */}
+        <ScrollExpand
+          src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1920&q=85"
+          alt="Govindpura Plant Machinery"
+          title="Govindpura Plant"
+          scrollHint="Scroll to Explore Workshop"
+          useWindowScroll
+          scrollDistance={0.8}
+          startWidth={48}
+          startHeight={55}
+          startRadius={28}
+          endRadius={0}
+          mediaZoom={1.3}
+          overlayScrim={0.6}
+        >
+          <div className="max-w-2xl text-center space-y-4">
+            <span className="text-xs uppercase tracking-[0.3em] text-zinc-300 font-bold">
+              Precision Workshop
+            </span>
+            <h3 className="font-serif text-3xl sm:text-5xl font-extrabold text-white">
+              Industrial Manufacturing Standards
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light">
+              ±0.05 mm CNC Laser Accuracy • 2,000 kg Heavy-Torque Motor Rigging • IS 4351 Compliance
+            </p>
+          </div>
+        </ScrollExpand>
 
         {/* 6. Advanced Workshop Capabilities & Engineering Standards */}
         <IndustrialCapability 
@@ -75,7 +129,35 @@ export default function App() {
           onOpenQuote={() => handleOpenQuote('Rolling Shutter Custom Estimate')}
         />
 
-        {/* 8. High-End Masonry Portfolio & Deluxe Lightbox */}
+        {/* Cinematic ScrollExpand Transition: Estimator -> Portfolio */}
+        <ScrollExpand
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85"
+          alt="Mastercrafted Projects Showcase"
+          title="Mastercrafted Works"
+          scrollHint="Scroll to View Portfolios"
+          useWindowScroll
+          scrollDistance={0.8}
+          startWidth={48}
+          startHeight={55}
+          startRadius={28}
+          endRadius={0}
+          mediaZoom={1.3}
+          overlayScrim={0.6}
+        >
+          <div className="max-w-2xl text-center space-y-4">
+            <span className="text-xs uppercase tracking-[0.3em] text-zinc-300 font-bold">
+              Architectural Showcase
+            </span>
+            <h3 className="font-serif text-3xl sm:text-5xl font-extrabold text-white">
+              1,400+ Installations in Central India
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light">
+              Luxury Villa Gates • Commercial Motorized Shutters • Heavy PEB Industrial Sheds
+            </p>
+          </div>
+        </ScrollExpand>
+
+        {/* 8. High-End Masonry Portfolio & 3D DriftWall */}
         <ProjectsGallery 
           onOpenQuote={(projectTitle) => handleOpenQuote(`Inquiry for ${projectTitle || 'Custom Project'}`)}
         />
@@ -87,6 +169,34 @@ export default function App() {
 
         {/* 10. Architect & Client Testimonials */}
         <Testimonials />
+
+        {/* Cinematic ScrollExpand Transition: Testimonials -> Contact */}
+        <ScrollExpand
+          src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1920&q=85"
+          alt="Engineering Consultation"
+          title="Build With Lakhera"
+          scrollHint="Scroll to Connect With Us"
+          useWindowScroll
+          scrollDistance={0.8}
+          startWidth={48}
+          startHeight={55}
+          startRadius={28}
+          endRadius={0}
+          mediaZoom={1.3}
+          overlayScrim={0.6}
+        >
+          <div className="max-w-2xl text-center space-y-4">
+            <span className="text-xs uppercase tracking-[0.3em] text-zinc-300 font-bold">
+              Engineering Desk
+            </span>
+            <h3 className="font-serif text-3xl sm:text-5xl font-extrabold text-white">
+              Schedule Your Free Laser Site Survey
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light">
+              Complimentary on-site measurements anywhere in Bhopal within 2 hours
+            </p>
+          </div>
+        </ScrollExpand>
 
         {/* 11. Contact & Bhopal Workshop Section */}
         <ContactSection />

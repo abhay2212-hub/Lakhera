@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Cpu, Sparkles, Layers, CheckCircle2, ArrowRight, Settings, Sliders, Wrench } from 'lucide-react';
+import { ShieldCheck, Cpu, Sparkles, CheckCircle2, ArrowRight, Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CAPABILITIES = [
@@ -90,27 +90,27 @@ export default function IndustrialCapability({ onOpenQuote }) {
   const activeCap = CAPABILITIES.find(c => c.id === activeTabId) || CAPABILITIES[0];
 
   return (
-    <section className="py-28 bg-dark-brown text-cream relative overflow-hidden border-b border-dark-brown-border">
-      {/* Background ambient lighting */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-deep-red/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-burgundy/15 rounded-full blur-3xl pointer-events-none"></div>
+    <section className="py-28 bg-black text-white relative overflow-hidden border-b border-white/10">
+      {/* Subtle ambient lighting */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/3 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-dark-brown-surface border border-gold/30 shadow-sm mb-4">
-            <Settings className="w-3.5 h-3.5 text-gold-light" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-cream">
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 shadow-sm mb-4">
+            <Settings className="w-3.5 h-3.5 text-zinc-300" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">
               Precision Manufacturing Standards
             </span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-cream tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             Advanced Workshop Capabilities
           </h2>
           
-          <p className="mt-4 text-base sm:text-lg text-cream-300 font-light">
+          <p className="mt-4 text-base sm:text-lg text-zinc-400 font-light">
             Step inside our Govindpura engineering plant to see how German CNC fiber lasers, hydraulic press brakes, and Maxwell automation drives come together.
           </p>
         </div>
@@ -123,10 +123,10 @@ export default function IndustrialCapability({ onOpenQuote }) {
               <button
                 key={cap.id}
                 onClick={() => setActiveTabId(cap.id)}
-                className={`px-4 sm:px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all duration-300 border ${
+                className={`px-4 sm:px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
                   isActive
-                    ? 'bg-gradient-to-r from-deep-red via-burgundy to-deep-red text-cream-50 border-gold/40 shadow-red-glow scale-105'
-                    : 'bg-dark-brown-surface/80 text-cream-300 border-dark-brown-border hover:border-gold/30 hover:text-white'
+                    ? 'bg-white text-black border-white shadow-xl scale-105'
+                    : 'bg-white/10 text-zinc-300 border-white/15 hover:border-white/40 hover:text-white'
                 }`}
               >
                 {cap.tab}
@@ -143,14 +143,14 @@ export default function IndustrialCapability({ onOpenQuote }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4 }}
-            className="p-6 sm:p-10 rounded-3xl bg-dark-brown-surface/90 border border-dark-brown-border shadow-2xl backdrop-blur-md"
+            className="p-6 sm:p-10 rounded-3xl bg-white/5 border border-white/15 shadow-2xl backdrop-blur-md"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
-              {/* Left Column: Technical Description & Feature Points (7 Cols) */}
+              {/* Left Column: Technical Description & Feature Points */}
               <div className="lg:col-span-7 space-y-6 text-left">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
                     {activeCap.subtitle}
                   </span>
                   <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-2 leading-tight">
@@ -158,25 +158,25 @@ export default function IndustrialCapability({ onOpenQuote }) {
                   </h3>
                 </div>
 
-                <p className="text-xs sm:text-sm text-cream-300 leading-relaxed font-light">
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-light">
                   {activeCap.desc}
                 </p>
 
                 {/* 4 Technical Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   {activeCap.stats.map((s, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-dark-brown-card border border-dark-brown-border">
-                      <div className="text-[10px] text-cream-400 font-semibold">{s.label}</div>
-                      <div className="text-xs font-bold text-gold-light mt-1">{s.val}</div>
+                    <div key={idx} className="p-3 rounded-xl bg-black border border-white/15">
+                      <div className="text-[10px] text-zinc-500 font-semibold">{s.label}</div>
+                      <div className="text-xs font-bold text-white mt-1">{s.val}</div>
                     </div>
                   ))}
                 </div>
 
                 {/* Bullet Features */}
-                <div className="space-y-2.5 pt-2 border-t border-dark-brown-border">
+                <div className="space-y-2.5 pt-2 border-t border-white/10">
                   {activeCap.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start text-xs text-cream-200">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 mr-2 shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start text-xs text-zinc-300">
+                      <CheckCircle2 className="w-4 h-4 text-white mr-2 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -186,7 +186,7 @@ export default function IndustrialCapability({ onOpenQuote }) {
                 <div className="pt-3">
                   <button
                     onClick={onOpenQuote}
-                    className="px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest text-cream-50 bg-deep-red hover:bg-deep-red-hover shadow-red-glow border border-gold/30 transition-all flex items-center"
+                    className="px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest text-black bg-white hover:bg-zinc-200 shadow-xl transition-all flex items-center cursor-pointer"
                   >
                     Request Technical CAD Consultation
                     <ArrowRight className="w-3.5 h-3.5 ml-2" />
@@ -194,18 +194,18 @@ export default function IndustrialCapability({ onOpenQuote }) {
                 </div>
               </div>
 
-              {/* Right Column: High-Res Machinery / Fabrication Photo (5 Cols) */}
+              {/* Right Column: High-Res Machinery Photo */}
               <div className="lg:col-span-5">
-                <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden border border-gold/30 shadow-luxury-dark bg-dark-brown-card p-1">
+                <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden border border-white/15 shadow-luxury-dark bg-black p-1">
                   <img
                     src={activeCap.image}
                     alt={activeCap.title}
                     className="w-full h-full object-cover rounded-[22px]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-brown/90 via-transparent to-transparent rounded-[22px]"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent rounded-[22px]"></div>
 
-                  <div className="absolute bottom-5 left-5 right-5 text-cream">
-                    <span className="px-3 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-deep-red text-cream-100 shadow-sm">
+                  <div className="absolute bottom-5 left-5 right-5 text-white">
+                    <span className="px-3 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-white text-black shadow-sm">
                       Govindpura Plant
                     </span>
                     <p className="text-xs font-bold text-white mt-1.5">

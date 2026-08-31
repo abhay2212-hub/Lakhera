@@ -18,13 +18,7 @@ export default function Navbar({ onOpenQuote }) {
   const [productsMegaOpen, setProductsMegaOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -34,185 +28,112 @@ export default function Navbar({ onOpenQuote }) {
     setMobileMenuOpen(false);
     setProductsMegaOpen(false);
     const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
-      {/* Top Luxury Announcement & Hotline Strip */}
-      <div className={`transition-colors duration-500 text-[11px] py-2 px-4 border-b hidden md:block z-50 ${
-        isScrolled 
-          ? 'bg-[#E3DCBD] text-dark-brown border-dark-brown/10' 
-          : 'bg-[#180A01]/95 text-cream-200 border-white/10'
-      }`}>
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex justify-between items-center tracking-wide">
-          
-          {/* Left: Direct Hotline & Location */}
-          <div className="flex items-center space-x-6">
-            <a 
-              href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
-              className={`flex items-center transition-colors group ${
-                isScrolled ? 'text-dark-brown hover:text-deep-red font-semibold' : 'text-cream-200 hover:text-gold-light'
-              }`}
-            >
-              <Phone className="w-3.5 h-3.5 mr-1.5 text-deep-red group-hover:scale-110 transition-transform" />
-              <span className="font-semibold tracking-wider">{COMPANY_INFO.phoneDisplay}</span>
-            </a>
-            <span className={isScrolled ? 'text-dark-brown/20' : 'text-white/20'}>|</span>
-            <span className={isScrolled ? 'text-dark-brown/75 font-medium' : 'text-cream-300/80'}>
-              Habib Ganj, Bhopal • 18+ Years Architectural Fabrication
-            </span>
-          </div>
-
-          {/* Center: Live Running Ticker */}
-          <div className="hidden xl:flex items-center space-x-2 max-w-md overflow-hidden whitespace-nowrap">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-            <span className={`font-medium text-[11px] tracking-wider uppercase ${
-              isScrolled ? 'text-dark-brown/80' : 'text-cream-300'
-            }`}>
-              Central India's Premier Automatic Shutters & CNC Laser Gates
-            </span>
-          </div>
-
-          {/* Right: Direct Desk & WhatsApp */}
-          <div className="flex items-center space-x-5">
-            <a 
-              href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(COMPANY_INFO.whatsappDefaultMsg)}`}
-              target="_blank" 
-              rel="noopener noreferrer"
-              className={`flex items-center transition-colors font-bold ${
-                isScrolled ? 'text-emerald-800 hover:text-emerald-900' : 'text-emerald-400 hover:text-emerald-300'
-              }`}
-            >
-              <MessageSquare className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
-              WhatsApp Direct Desk
-            </a>
-          </div>
-
-        </div>
-      </div>
-
-      {/* Main Luxury Sticky Navbar: Transparent initially, becomes Cream on scroll */}
-      <header 
-        className={`fixed top-0 md:top-[33px] left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled 
-            ? 'bg-[#EDE7C7]/95 backdrop-blur-xl shadow-luxury py-3.5 border-b border-dark-brown/10 text-dark-brown' 
-            : 'bg-gradient-to-b from-[#180A01]/95 via-[#180A01]/80 to-transparent py-5 text-cream'
+      <header
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-500 ${
+          isScrolled
+            ? 'bg-white/80 backdrop-blur-2xl shadow-[0_1px_0_rgba(0,0,0,0.06)] py-3'
+            : 'bg-transparent py-5'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
-          
-          {/* Refined Luxury Brand Logo Lockup */}
-          <a 
-            href="#home" 
+
+          {/* ─── Brand Logo Lockup ─── */}
+          <a
+            href="#home"
             onClick={(e) => handleNavClick(e, '#home')}
-            className="flex items-center space-x-3.5 group select-none"
+            className="flex items-center space-x-3 group select-none"
           >
-            {/* Architectural Monogram Emblem */}
-            <div className={`relative w-11 h-11 rounded-2xl p-[1.5px] shadow-md transition-all duration-300 ${
+            {/* Monogram */}
+            <div className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${
               isScrolled
-                ? 'bg-gradient-to-br from-deep-red via-burgundy to-dark-brown'
-                : 'bg-gradient-to-br from-gold/50 via-deep-red to-dark-brown'
+                ? 'bg-black text-white shadow-md'
+                : 'bg-white text-black shadow-lg'
             }`}>
-              <div className={`w-full h-full rounded-[14px] flex items-center justify-center relative overflow-hidden transition-colors ${
-                isScrolled ? 'bg-[#EDE7C7] border border-dark-brown/15' : 'bg-[#1F0C02] border border-white/10'
-              }`}>
-                <div className="flex items-baseline leading-none">
-                  <span className={`font-serif text-2xl font-black tracking-tight ${
-                    isScrolled ? 'text-dark-brown' : 'text-cream'
-                  }`}>L</span>
-                  <span className="font-serif text-2xl font-black text-deep-red -ml-1">E</span>
-                </div>
+              <div className="flex items-baseline leading-none font-serif">
+                <span className="text-xl font-black tracking-tight">L</span>
+                <span className="text-xl font-black opacity-50 -ml-0.5">E</span>
               </div>
             </div>
 
-            {/* Typography Lockup */}
-            <div className="flex flex-col text-left">
-              <div className="flex items-center space-x-2">
-                <span className={`font-serif text-2xl font-extrabold tracking-wider transition-colors leading-none ${
-                  isScrolled ? 'text-dark-brown group-hover:text-deep-red' : 'text-cream group-hover:text-white'
-                }`}>
-                  LAKHERA
-                </span>
-                <span className={`text-[11px] font-sans font-semibold tracking-[0.2em] uppercase leading-none ${
-                  isScrolled ? 'text-deep-red' : 'text-gold-light'
-                }`}>
-                  ENTERPRISES
-                </span>
-              </div>
-              
-              <div className="flex items-center space-x-1.5 mt-1">
-                <span className={`text-[9px] font-sans font-medium tracking-[0.2em] uppercase leading-none ${
-                  isScrolled ? 'text-dark-brown/70' : 'text-cream-400'
-                }`}>
-                  Architectural Fabrication
-                </span>
-                <span className={isScrolled ? 'text-dark-brown/30 text-[9px]' : 'text-white/30 text-[9px]'}>•</span>
-                <span className={`text-[9px] font-sans font-bold tracking-[0.18em] uppercase leading-none ${
-                  isScrolled ? 'text-deep-red' : 'text-gold-light'
-                }`}>
-                  Bhopal
-                </span>
-              </div>
+            {/* Wordmark */}
+            <div className="flex flex-col">
+              <span className={`font-serif text-[22px] font-extrabold tracking-[0.04em] leading-none transition-colors duration-500 ${
+                isScrolled ? 'text-black' : 'text-white'
+              }`}>
+                LAKHERA
+              </span>
+              <span className={`text-[9px] font-sans font-medium tracking-[0.25em] uppercase leading-none mt-1 transition-colors duration-500 ${
+                isScrolled ? 'text-zinc-500' : 'text-zinc-400'
+              }`}>
+                Enterprises · Bhopal
+              </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Links with Elegant Underline Transitions */}
-          <nav className={`hidden lg:flex items-center space-x-2 backdrop-blur-md rounded-full px-5 py-2 shadow-inner transition-colors duration-300 ${
-            isScrolled 
-              ? 'bg-[#E3DCBD]/90 border border-dark-brown/15' 
-              : 'bg-[#250F03]/80 border border-white/10'
+          {/* ─── Desktop Navigation ─── */}
+          <nav className={`hidden lg:flex items-center rounded-full px-1.5 py-1.5 transition-all duration-500 ${
+            isScrolled
+              ? 'bg-zinc-100 border border-zinc-200/80'
+              : 'bg-white/[0.08] border border-white/[0.12] backdrop-blur-xl'
           }`}>
+            {/* Home */}
             <a
               href="#home"
               onClick={(e) => handleNavClick(e, '#home')}
-              className={`relative px-3 py-1 text-xs font-semibold tracking-wide transition-all group/link ${
-                isScrolled ? 'text-dark-brown hover:text-deep-red' : 'text-cream-200 hover:text-white'
+              className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 ${
+                isScrolled
+                  ? 'text-zinc-600 hover:text-black hover:bg-white'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.1]'
               }`}
             >
-              <span>Home</span>
-              <span className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-deep-red scale-x-0 group-hover/link:scale-x-100 transition-transform origin-left duration-300"></span>
+              Home
             </a>
 
             {/* Services with Mega Dropdown */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setProductsMegaOpen(true)}
               onMouseLeave={() => setProductsMegaOpen(false)}
             >
               <button
                 onClick={(e) => handleNavClick(e, '#services')}
-                className={`relative px-3 py-1 text-xs font-semibold tracking-wide transition-all flex items-center space-x-1 group/link ${
-                  isScrolled ? 'text-dark-brown hover:text-deep-red' : 'text-cream-200 hover:text-white'
+                className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 flex items-center space-x-1 cursor-pointer ${
+                  isScrolled
+                    ? 'text-zinc-600 hover:text-black hover:bg-white'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/[0.1]'
                 }`}
               >
                 <span>Services</span>
-                <ChevronDown className="w-3 h-3 opacity-70" />
-                <span className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-deep-red scale-x-0 group-hover/link:scale-x-100 transition-transform origin-left duration-300"></span>
+                <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${productsMegaOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {/* Mega Dropdown */}
               <AnimatePresence>
                 {productsMegaOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[720px] p-6 rounded-3xl bg-[#1C0B02]/98 border border-gold/30 shadow-2xl backdrop-blur-2xl z-50 text-left"
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                    transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[680px] p-5 rounded-2xl bg-black/95 border border-white/[0.1] shadow-[0_24px_80px_-12px_rgba(0,0,0,0.6)] backdrop-blur-2xl z-50 text-left"
                   >
-                    <div className="flex justify-between items-center pb-3 mb-4 border-b border-white/10">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">
-                        Architectural Fabrication Services
+                    {/* Dropdown Header */}
+                    <div className="flex justify-between items-center pb-3 mb-3 border-b border-white/[0.08]">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-400">
+                        Fabrication Disciplines
                       </span>
-                      <span className="text-[11px] text-cream-400">
-                        100% Prime Tata / Jindal Steel & Maxwell Drives
+                      <span className="text-[10px] text-zinc-500">
+                        Prime Tata / Jindal Steel · Maxwell Drives
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3.5">
+                    {/* Service Cards Grid */}
+                    <div className="grid grid-cols-2 gap-2">
                       {SERVICES.map((s) => {
                         const Icon = iconMap[s.icon] || ShieldCheck;
                         return (
@@ -220,16 +141,16 @@ export default function Navbar({ onOpenQuote }) {
                             key={s.id}
                             href="#services"
                             onClick={(e) => handleNavClick(e, '#services')}
-                            className="p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-gold/30 transition-all flex items-start space-x-3 group/item"
+                            className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-transparent hover:border-white/[0.1] transition-all duration-200 flex items-start space-x-3 group/item"
                           >
-                            <div className="p-2 rounded-xl bg-dark-brown text-gold-light border border-white/10 group-hover/item:bg-deep-red group-hover/item:text-white transition-colors">
+                            <div className="p-2 rounded-lg bg-white/[0.08] text-zinc-400 group-hover/item:bg-white group-hover/item:text-black transition-all duration-200 shrink-0">
                               <Icon className="w-4 h-4" />
                             </div>
-                            <div>
-                              <div className="text-xs font-bold text-cream group-hover/item:text-white transition-colors">
+                            <div className="min-w-0">
+                              <div className="text-[13px] font-semibold text-white group-hover/item:text-white transition-colors truncate">
                                 {s.title}
                               </div>
-                              <div className="text-[11px] text-cream-400/90 line-clamp-1 mt-0.5">
+                              <div className="text-[11px] text-zinc-500 line-clamp-1 mt-0.5">
                                 {s.subtitle}
                               </div>
                             </div>
@@ -238,13 +159,17 @@ export default function Navbar({ onOpenQuote }) {
                       })}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-cream-300">
-                      <span>Custom fabrication available for architects & builders.</span>
+                    {/* Dropdown Footer */}
+                    <div className="mt-3 pt-3 border-t border-white/[0.08] flex items-center justify-between">
+                      <span className="text-[11px] text-zinc-500">
+                        Custom fabrication for architects & builders
+                      </span>
                       <button
                         onClick={onOpenQuote}
-                        className="text-gold-light hover:underline font-semibold flex items-center"
+                        className="text-[11px] text-white hover:text-zinc-300 font-semibold flex items-center transition-colors cursor-pointer"
                       >
-                        Request Custom CAD Estimate →
+                        Request CAD Estimate
+                        <ArrowRight className="w-3 h-3 ml-1" />
                       </button>
                     </div>
                   </motion.div>
@@ -252,179 +177,202 @@ export default function Navbar({ onOpenQuote }) {
               </AnimatePresence>
             </div>
 
+            {/* Projects */}
             <a
               href="#projects"
               onClick={(e) => handleNavClick(e, '#projects')}
-              className={`relative px-3 py-1 text-xs font-semibold tracking-wide transition-all group/link ${
-                isScrolled ? 'text-dark-brown hover:text-deep-red' : 'text-cream-200 hover:text-white'
+              className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 ${
+                isScrolled
+                  ? 'text-zinc-600 hover:text-black hover:bg-white'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.1]'
               }`}
             >
-              <span>Projects</span>
-              <span className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-deep-red scale-x-0 group-hover/link:scale-x-100 transition-transform origin-left duration-300"></span>
+              Projects
             </a>
 
+            {/* Cost Estimator — Accent Pill */}
             <a
               href="#estimator"
               onClick={(e) => handleNavClick(e, '#estimator')}
-              className={`px-3.5 py-1 rounded-full text-xs font-bold tracking-wide transition-all ${
+              className={`px-4 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-all duration-300 ${
                 isScrolled
-                  ? 'bg-deep-red/10 text-deep-red border border-deep-red/30 hover:bg-deep-red/20'
-                  : 'bg-burgundy/40 text-cream border border-gold/30 hover:bg-burgundy/70'
+                  ? 'text-black bg-zinc-200/80 hover:bg-zinc-300'
+                  : 'text-white bg-white/[0.12] hover:bg-white/[0.18]'
               }`}
             >
-              Cost Estimator
+              Estimator
             </a>
 
+            {/* Why Us */}
             <a
               href="#why-us"
               onClick={(e) => handleNavClick(e, '#why-us')}
-              className={`relative px-3 py-1 text-xs font-semibold tracking-wide transition-all group/link ${
-                isScrolled ? 'text-dark-brown hover:text-deep-red' : 'text-cream-200 hover:text-white'
+              className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 ${
+                isScrolled
+                  ? 'text-zinc-600 hover:text-black hover:bg-white'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.1]'
               }`}
             >
-              <span>Why Us</span>
-              <span className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-deep-red scale-x-0 group-hover/link:scale-x-100 transition-transform origin-left duration-300"></span>
+              Why Us
             </a>
 
-            <a
-              href="#about"
-              onClick={(e) => handleNavClick(e, '#about')}
-              className={`relative px-3 py-1 text-xs font-semibold tracking-wide transition-all group/link ${
-                isScrolled ? 'text-dark-brown hover:text-deep-red' : 'text-cream-200 hover:text-white'
-              }`}
-            >
-              <span>About</span>
-              <span className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-deep-red scale-x-0 group-hover/link:scale-x-100 transition-transform origin-left duration-300"></span>
-            </a>
-
+            {/* Contact */}
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className={`relative px-3 py-1 text-xs font-semibold tracking-wide transition-all group/link ${
-                isScrolled ? 'text-dark-brown hover:text-deep-red' : 'text-cream-200 hover:text-white'
+              className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 ${
+                isScrolled
+                  ? 'text-zinc-600 hover:text-black hover:bg-white'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.1]'
               }`}
             >
-              <span>Contact</span>
-              <span className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-deep-red scale-x-0 group-hover/link:scale-x-100 transition-transform origin-left duration-300"></span>
+              Contact
             </a>
           </nav>
 
-          {/* Action CTAs */}
-          <div className="hidden sm:flex items-center space-x-3">
+          {/* ─── Right CTA Actions ─── */}
+          <div className="hidden sm:flex items-center space-x-2.5">
+            {/* WhatsApp Chat */}
             <a
               href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent("Hi Lakhera Enterprises, I would like to inquire about automatic shutters and gates.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center shadow-sm border ${
+              className={`p-2.5 rounded-xl transition-all duration-300 border ${
                 isScrolled
-                  ? 'bg-white/80 hover:bg-white text-dark-brown border-dark-brown/15'
-                  : 'bg-white/5 hover:bg-white/10 text-cream border-white/10'
+                  ? 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700 border-zinc-200'
+                  : 'bg-white/[0.08] hover:bg-white/[0.14] text-white border-white/[0.1]'
               }`}
+              aria-label="Chat on WhatsApp"
             >
-              <MessageSquare className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
-              Chat
+              <MessageSquare className="w-4 h-4" />
             </a>
-            
+
+            {/* Phone */}
+            <a
+              href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
+              className={`p-2.5 rounded-xl transition-all duration-300 border hidden md:flex ${
+                isScrolled
+                  ? 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700 border-zinc-200'
+                  : 'bg-white/[0.08] hover:bg-white/[0.14] text-white border-white/[0.1]'
+              }`}
+              aria-label="Call us"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
+
+            {/* Primary CTA */}
             <button
               onClick={onOpenQuote}
-              className="group relative px-6 py-2.5 rounded-2xl text-xs uppercase tracking-wider font-extrabold text-cream-50 bg-gradient-to-r from-deep-red via-burgundy to-deep-red hover:from-burgundy hover:to-deep-red shadow-red-glow hover:shadow-red-glow/80 border border-gold/30 transition-all duration-300 flex items-center overflow-hidden active:scale-95"
+              className={`group px-5 py-2.5 rounded-xl text-[13px] font-bold tracking-wide transition-all duration-300 flex items-center cursor-pointer ${
+                isScrolled
+                  ? 'bg-black text-white hover:bg-zinc-800 shadow-lg shadow-black/10'
+                  : 'bg-white text-black hover:bg-zinc-200 shadow-lg shadow-white/10'
+              }`}
             >
-              <span className="relative z-10 flex items-center">
-                Get Quote
-                <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" />
-              </span>
+              Get Quote
+              <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* ─── Mobile Menu Toggle ─── */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`lg:hidden p-2.5 rounded-2xl border transition-colors focus:outline-none ${
+            className={`lg:hidden p-2.5 rounded-xl border transition-all duration-300 focus:outline-none cursor-pointer ${
               isScrolled
-                ? 'bg-dark-brown/10 text-dark-brown border-dark-brown/20'
-                : 'bg-white/5 text-cream border-white/10'
+                ? 'bg-zinc-100 text-black border-zinc-200'
+                : 'bg-white/[0.08] text-white border-white/[0.1]'
             }`}
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#EDE7C7]/98 text-dark-brown backdrop-blur-2xl border-b border-dark-brown/15 px-6 py-6 space-y-4 shadow-luxury animate-in slide-in-from-top duration-300">
-            <div className="grid grid-cols-2 gap-2">
-              <a
-                href="#home"
-                onClick={(e) => handleNavClick(e, '#home')}
-                className="p-3 rounded-2xl text-sm font-semibold bg-dark-brown/5 text-dark-brown hover:bg-dark-brown/10"
-              >
-                Home
-              </a>
-              <a
-                href="#services"
-                onClick={(e) => handleNavClick(e, '#services')}
-                className="p-3 rounded-2xl text-sm font-semibold bg-dark-brown/5 text-dark-brown hover:bg-dark-brown/10"
-              >
-                Services & Specs
-              </a>
-              <a
-                href="#projects"
-                onClick={(e) => handleNavClick(e, '#projects')}
-                className="p-3 rounded-2xl text-sm font-semibold bg-dark-brown/5 text-dark-brown hover:bg-dark-brown/10"
-              >
-                Projects
-              </a>
-              <a
-                href="#estimator"
-                onClick={(e) => handleNavClick(e, '#estimator')}
-                className="p-3 rounded-2xl text-sm font-bold bg-deep-red/15 border border-deep-red/30 text-deep-red"
-              >
-                Cost Estimator
-              </a>
-              <a
-                href="#why-us"
-                onClick={(e) => handleNavClick(e, '#why-us')}
-                className="p-3 rounded-2xl text-sm font-semibold bg-dark-brown/5 text-dark-brown hover:bg-dark-brown/10"
-              >
-                Why Us
-              </a>
-              <a
-                href="#about"
-                onClick={(e) => handleNavClick(e, '#about')}
-                className="p-3 rounded-2xl text-sm font-semibold bg-dark-brown/5 text-dark-brown hover:bg-dark-brown/10"
-              >
-                About
-              </a>
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, '#contact')}
-                className="col-span-2 p-3 rounded-2xl text-sm font-semibold bg-dark-brown/5 text-dark-brown hover:bg-dark-brown/10 text-center"
-              >
-                Contact & Workshop
-              </a>
-            </div>
+        {/* ─── Mobile Navigation Drawer ─── */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+              className="lg:hidden overflow-hidden"
+            >
+              <div className={`px-5 py-6 space-y-3 border-t ${
+                isScrolled
+                  ? 'bg-white/95 backdrop-blur-2xl border-zinc-200 text-black'
+                  : 'bg-black/95 backdrop-blur-2xl border-white/10 text-white'
+              }`}>
+                {/* Nav Links Grid */}
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { label: 'Home', href: '#home' },
+                    { label: 'Services', href: '#services' },
+                    { label: 'Projects', href: '#projects' },
+                    { label: 'Estimator', href: '#estimator', accent: true },
+                    { label: 'Why Us', href: '#why-us' },
+                    { label: 'About', href: '#about' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item.href)}
+                      className={`p-3 rounded-xl text-sm font-semibold text-center transition-all ${
+                        item.accent
+                          ? isScrolled
+                            ? 'bg-black text-white'
+                            : 'bg-white text-black'
+                          : isScrolled
+                            ? 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                            : 'bg-white/[0.06] text-zinc-300 hover:bg-white/[0.12]'
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                  <a
+                    href="#contact"
+                    onClick={(e) => handleNavClick(e, '#contact')}
+                    className={`col-span-2 p-3 rounded-xl text-sm font-semibold text-center transition-all ${
+                      isScrolled
+                        ? 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                        : 'bg-white/[0.06] text-zinc-300 hover:bg-white/[0.12]'
+                    }`}
+                  >
+                    Contact & Workshop
+                  </a>
+                </div>
 
-            <div className="pt-4 border-t border-dark-brown/15 flex flex-col space-y-3">
-              <a 
-                href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
-                className="flex items-center justify-center p-3.5 rounded-2xl bg-white text-dark-brown font-bold text-sm border border-dark-brown/15 shadow-sm"
-              >
-                <Phone className="w-4 h-4 mr-2 text-deep-red" />
-                Call {COMPANY_INFO.phoneDisplay}
-              </a>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenQuote();
-                }}
-                className="w-full py-4 rounded-2xl font-bold text-xs uppercase tracking-wider text-cream-50 bg-gradient-to-r from-deep-red to-burgundy shadow-red-glow border border-gold/30 flex items-center justify-center"
-              >
-                Request Free Site Measurement & Quote
-              </button>
-            </div>
-          </div>
-        )}
+                {/* Mobile Actions */}
+                <div className={`pt-3 border-t flex flex-col space-y-2.5 ${
+                  isScrolled ? 'border-zinc-200' : 'border-white/10'
+                }`}>
+                  <a
+                    href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
+                    className={`flex items-center justify-center p-3.5 rounded-xl font-bold text-sm transition-all ${
+                      isScrolled
+                        ? 'bg-zinc-100 text-black border border-zinc-200'
+                        : 'bg-white/[0.06] text-white border border-white/[0.1]'
+                    }`}
+                  >
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call {COMPANY_INFO.phoneDisplay}
+                  </a>
+                  <button
+                    onClick={() => { setMobileMenuOpen(false); onOpenQuote(); }}
+                    className={`w-full py-4 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center transition-all cursor-pointer ${
+                      isScrolled
+                        ? 'bg-black text-white shadow-lg'
+                        : 'bg-white text-black shadow-lg'
+                    }`}
+                  >
+                    Request Free Quote & Site Survey
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );
